@@ -1,28 +1,29 @@
-"""Write the kitten picture to /output/entry.png (byte-for-byte copy)."""
+#!/usr/bin/env python3
+"""Entry program for the Cutest Kitten Picture Showdown bounty.
+
+The picture itself ships in this repository as kitten.png. Running this
+script places a byte-identical copy at /output/entry.png, creating the
+output directory when it does not exist yet. Pure standard library.
+"""
+
+import os
 import shutil
-import sys
-from pathlib import Path
-
-MAX_BYTES = 1_048_576  # 1 MiB
 
 
-def main() -> int:
-    here = Path(__file__).resolve().parent
-    src = here / "kitten.png"
-    if not src.is_file():
-        print(f"error: {src} not found", file=sys.stderr)
-        return 1
-    size = src.stat().st_size
-    if size > MAX_BYTES:
-        print(f"error: kitten.png is {size} bytes, over the {MAX_BYTES} byte limit", file=sys.stderr)
-        return 1
-    out_dir = Path("/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    dst = out_dir / "entry.png"
-    shutil.copyfile(src, dst)
-    print(f"wrote {dst} ({size} bytes)")
-    return 0
+def emit_picture() -> str:
+    """Copy the bundled kitten picture into /output and return its path."""
+    repo_dir = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(repo_dir, "kitten.png")
+    target_dir = "/output"
+    os.makedirs(target_dir, exist_ok=True)
+    target = os.path.join(target_dir, "entry.png")
+    byte_count = os.path.getsize(source)
+    if byte_count > 1_048_576:
+        raise ValueError(f"kitten.png is {byte_count} bytes, over the 1 MiB cap")
+    shutil.copyfile(source, target)
+    print(f"entry.png written ({byte_count} bytes)")
+    return target
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    emit_picture()

@@ -6,28 +6,20 @@ Bounty: https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4
 
 # Cutest Kitten Picture Showdown — entry
 
-A tiny cream tabby kitten peeking out of an oversized teacup: paws hooked over
-the rim, big glossy eyes, blush cheeks, steam curls, a striped tail draped down
-the cup front, and a ball of pink yarn beside the saucer. Drawn entirely in
-code with Python + PIL (`draw_kitten.py`), no text in the picture.
+One tiny kitten in warm golden light, big eyes looking at the camera, peeking
+from a soft knitted blanket — a plain, warm, instantly readable scene. The
+picture is AI-generated, 1024×1024 px, and well under the 1 MiB cap.
 
 ## How it works
 
-`kitten.png` (1024×1024, well under the 1 MiB cap) is committed to the repo.
-`main.py` locates it beside itself, validates that it is at most 1,048,576
-bytes, creates `/output` if needed, and copies it byte-for-byte to
-`/output/entry.png`. The output is deterministic — the same bytes every run —
-and no network is used at run time.
+`kitten.png` is committed to this repository. `main.py` (Python 3, standard
+library only) locates it next to itself, checks it is at most 1,048,576 bytes,
+creates `/output` if needed, and copies it byte-for-byte to
+`/output/entry.png`. Output is deterministic and needs no network.
 
 ## Run
 
 ```sh
 python3 main.py
-# wrote /output/entry.png (62146 bytes)
-```
-
-To regenerate the artwork from source (optional):
-
-```sh
-python3 draw_kitten.py
+# entry.png written (143820 bytes)
 ```
